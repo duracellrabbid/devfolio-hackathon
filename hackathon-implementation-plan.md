@@ -21,12 +21,14 @@ Why now:
   - `data/Standby Crew SIN.json`
 - Goal 3: Add Streamlit frontend for rapid demo interaction.
 - Goal 4: Keep implementation lightweight (manual validation over mandatory test suite).
+- Goal 5: Deliver a polished disruption dashboard UX suitable for live demo review.
 
 Measurable outcomes:
 - Planner can input a flight number in Streamlit and view schedule + assigned crew context.
 - Backend can return schedule + assigned crew context via FastAPI for disruption input.
 - Project can run with one cross-platform command using a launcher script.
 - Frontend and backend structures are clearly separated and easy to extend.
+- Dashboard presents analysis in a clear operator workflow: context -> compliance -> candidates -> options -> recommendation.
 
 ## 4. Scope
 ### In Scope
@@ -34,6 +36,7 @@ Measurable outcomes:
 - Streamlit frontend scaffold for disruption input and output display.
 - Integration-ready project structure for backend + frontend.
 - Manual smoke-check validation flows.
+- Dashboard cleanup pass (layout, hierarchy, readability, and demo-flow ergonomics).
 
 ### Out Of Scope
 - Mandatory automated test suite in this hackathon phase.
@@ -96,9 +99,25 @@ Data/API/schema impacts:
 
 4. Milestone 4: Core decision tools and UI display
 - Implement remaining tools and show option/cost output in frontend.
+- Status: Completed.
 
 5. Milestone 5: End-to-end demo polish
 - Improve frontend flow, error messaging, and scenario walkthrough.
+- Redesign Streamlit output as a proper disruption operations dashboard:
+  - Top summary band (flight, delay, status, key risk)
+  - Compliance overview (high/medium/low counts + crew-level detail)
+  - Standby candidate section grouped by role
+  - Reassignment options comparison section with cost/risk/delay side-by-side
+  - Suggested best option card with rationale
+- Add visual guardrails for demo:
+  - Clear empty/error/loading states
+  - Consistent labels and units (minutes, SGD)
+  - Deterministic ordering of options and records
+- Acceptance criteria:
+  - A reviewer can understand recommended action within 30 seconds
+  - All Milestone 4 data appears in dashboard without raw-only JSON dependence
+  - Dashboard remains usable on common laptop resolutions
+- Status: Completed.
 
 ## 9. Dependencies
 Internal:
@@ -116,6 +135,7 @@ External:
 | Manual validation misses issues | Medium | Medium | Run a fixed smoke-check checklist before demo |
 | Ambiguity in schedule semantics | Medium | Medium | Document assumptions in Tool 1/2 outputs and UI labels |
 | UI latency/confusion in demo | Low | Medium | Keep UI minimal with clear sections and loading states |
+| Dashboard information overload | Medium | Medium | Use progressive disclosure (summary first, details expandable) |
 
 ## 11. Validation Strategy (Hackathon)
 - No mandatory pytest requirement in this phase.
@@ -123,6 +143,10 @@ External:
   - Backend `/health` and `/disruption/analyze` checks.
   - Streamlit form submission and output rendering checks.
 - Keep code modular so tests can be added post-hackathon.
+- Milestone 5 review checks:
+  - Visual checklist against dashboard acceptance criteria
+  - Demo walkthrough dry run with a timed 30-second comprehension check
+  - Error-state check (invalid flight, backend unavailable)
 
 ## 12. Rollout And Rollback
 Rollout strategy:
@@ -209,3 +233,5 @@ crew-disruption-agent/
 - [2026-04-24] Decision: Complete Milestone 2 API wiring by exposing `GET /flights/{flight_no}`, `GET /assigned-crew/{flight_no}`, and enhanced `POST /disruption/analyze` output. | Reason: make Tool 1/2 consumable by frontend and unblock Milestone 3 UI integration.
 - [2026-04-24] Decision: Complete Milestone 3 frontend scaffold with a Streamlit API client and structured planner result tabs (request/schedule/crew/analysis). | Reason: provide a demo-ready planner UI ahead of Tool 3-6 logic implementation.
 - [2026-04-24] Decision: Add `run_dev.py` as a cross-platform startup script to launch backend and frontend together. | Reason: reduce startup friction and simplify demo execution.
+- [2026-04-24] Decision: Complete Milestone 4 by implementing Tool 3-6 logic, exposing supporting endpoints (`/standby/available`, `/crew/validate`, `/cost/calculate`, `/options/generate`), and surfacing compliance/options/cost in Streamlit. | Reason: deliver full disruption decisioning core before final polish.
+- [2026-04-24] Decision: Define Milestone 5 as a dashboard-quality pass focused on operational readability and recommendation clarity. | Reason: improve judge/reviewer comprehension and demo impact before final submission.

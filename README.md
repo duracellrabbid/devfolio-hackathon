@@ -12,19 +12,25 @@ Implemented:
   - `GET /health`
   - `GET /flights/{flight_no}`
   - `GET /assigned-crew/{flight_no}`
-  - `POST /disruption/analyze` (Milestone 2 output)
+  - `GET /standby/available?role=...&aircraft=...&available_by=...`
+  - `POST /crew/validate`
+  - `POST /cost/calculate`
+  - `POST /options/generate`
+  - `POST /disruption/analyze` (full decisioning payload)
 - Tool 1: `get_flight_schedule(flight_no)`
 - Tool 2: `get_assigned_crew(flight_no)`
+- Tool 3: `get_available_crew(role, aircraft, available_by)`
+- Tool 4: `validate_constraints(crew, flight)`
+- Tool 5: `calculate_cost(option)`
+- Tool 6: `generate_reassignment_options(violations, standbys, costs)`
 - Streamlit frontend:
   - backend health check
   - disruption input form
-  - endpoint-driven planner flow (`/flights`, `/assigned-crew`, `/disruption/analyze`)
-  - structured tabs for request, schedule, crew, and analysis output
+  - operations dashboard with summary band, compliance section, standby section, options comparison, and recommendation card
+  - clear empty/error/loading states and deterministic ordering for records/options
 
 Pending:
-- Tool 3 to Tool 6 business logic
-- Full `/disruption/analyze` orchestration across Tool 3 to Tool 6
-- Final planner report generation integration
+- Optional LLM narrative report formatting over computed options
 
 ## Tech Stack
 
@@ -161,6 +167,10 @@ Content-Type: application/json
 - `GET /health`
 - `GET /flights/{flight_no}`
 - `GET /assigned-crew/{flight_no}`
+- `GET /standby/available?role=...&aircraft=...&available_by=...`
+- `POST /crew/validate`
+- `POST /cost/calculate`
+- `POST /options/generate`
 - `POST /disruption/analyze`
 
 ## Notes
@@ -169,4 +179,6 @@ Content-Type: application/json
 - Automated tests are currently optional and not required for this phase.
 - Milestone 2 is complete for Tool 1 and Tool 2 integration.
 - Milestone 3 is complete for Streamlit frontend scaffolding.
-- `/disruption/analyze` currently returns disruption input, revised schedule, and assigned crew; cost/options/compliance logic will be added in Milestone 4.
+- Milestone 4 is complete for Tool 3 to Tool 6 integration.
+- Milestone 5 is complete for dashboard polish and recommendation-focused presentation.
+- `/disruption/analyze` now returns disruption input, revised schedule, assigned crew, compliance results, standby candidates, reassignment options with cost, and a recommended option.
