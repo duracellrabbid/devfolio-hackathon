@@ -1,0 +1,64 @@
+{
+  "TR624": [
+    {
+      "crew_id": "CREW_B_CAPT",
+      "name": "CAPT_NG",
+      "role": "Captain",
+      "duty_start": "13:30",
+      "max_duty_end": "23:30",
+      "last_rest_end": "03:00",
+      "qualified_aircraft": ["E190"],
+      "base": "SIN",
+      "current_location": "SIN",
+      "visa": ["TH", "MY", "SG"]
+    },
+    {
+      "crew_id": "CREW_B_FO",
+      "name": "FO_ARUN",
+      "role": "First Officer",
+      "duty_start": "13:30",
+      "max_duty_end": "23:30",
+      "last_rest_end": "03:00",
+      "qualified_aircraft": ["E190"],
+      "base": "SIN",
+      "current_location": "SIN",
+      "visa": ["TH", "MY", "SG"]
+    },
+    {
+      "crew_id": "CREW_B_CC1",
+      "name": "CC_DINA",
+      "role": "Cabin Crew",
+      "duty_start": "13:30",
+      "max_duty_end": "23:59",
+      "last_rest_end": "03:00",
+      "qualified_aircraft": ["E190"],
+      "base": "SIN",
+      "current_location": "SIN",
+      "visa": ["TH", "MY", "SG"]
+    },
+    {
+      "crew_id": "CREW_B_CC2",
+      "name": "CC_ETHAN",
+      "role": "Cabin Crew",
+      "duty_start": "13:30",
+      "max_duty_end": "23:59",
+      "last_rest_end": "03:00",
+      "qualified_aircraft": ["E190"],
+      "base": "SIN",
+      "current_location": "SIN",
+      "visa": ["TH", "MY", "SG"]
+    },
+    {
+      "crew_id": "CREW_B_CC3",
+      "name": "CC_FARAH",
+      "role": "Cabin Crew",
+      "duty_start": "13:30",
+      "max_duty_end": "23:59",
+      "last_rest_end": "03:00",
+      "qualified_aircraft": ["E190"],
+      "base": "SIN",
+      "current_location": "SIN",
+      "visa": ["TH", "MY", "SG"]
+    }
+  ]
+}

@@ -24,7 +24,7 @@ Why now:
 
 Measurable outcomes:
 - Planner can input a flight number in Streamlit and view schedule + assigned crew context.
-- Backend can return disruption scaffold response via FastAPI.
+- Backend can return schedule + assigned crew context via FastAPI for disruption input.
 - Project runs with two commands: API server and Streamlit app.
 - Frontend and backend structures are clearly separated and easy to extend.
 
@@ -43,7 +43,7 @@ Measurable outcomes:
 ## 5. Current State Summary
 - Backend scaffolding exists (`main.py`, `tools/`, `models/`, `utils/`, `agent/`).
 - Data sources for Tool 1/2 are already present in `data/`.
-- `frontend/` folder exists and is currently empty.
+- `frontend/` now includes `streamlit_app.py` and frontend run notes.
 - Existing implementation plan needed consolidation and frontend inclusion.
 
 Technical constraints:
@@ -67,6 +67,10 @@ Data/API/schema impacts:
 - Tool 1: `get_flight_schedule(flight_no)` sourced from weekly schedule file.
 - Tool 2: `get_assigned_crew(flight_no)` sourced from weekly schedule + standby file.
 - Frontend payload schema mirrors `DisruptionEvent` model.
+- API endpoints now exposed for Milestone 2:
+  - `GET /flights/{flight_no}`
+  - `GET /assigned-crew/{flight_no}`
+  - `POST /disruption/analyze` (returns disruption input + revised schedule + assigned crew)
 
 ## 7. Alternatives Considered
 - Option A: Keep only backend API with no UI.
@@ -82,6 +86,8 @@ Data/API/schema impacts:
 
 2. Milestone 2: Tool 1 and Tool 2 data wiring
 - Implement schedule and assigned crew retrieval from selected mock JSON files.
+- Add normalized supporting mock data for upcoming Tool 3-6 implementation (`flights.json`, `rosters.json`, `standby_crew.json`, `constraints.json`, `cost_rules.json`).
+- Status: Completed.
 
 3. Milestone 3: Streamlit frontend scaffold (new)
 - Create Streamlit app layout with disruption form.
@@ -173,7 +179,14 @@ crew-disruption-agent/
 │
 ├── data/
 │   ├── Crew Schedule SIN-BKK 1 week updated.json
-│   └── Standby Crew SIN.json
+│   ├── Standby Crew SIN.json
+│   ├── flights.json
+│   ├── rosters.json
+│   ├── standby_crew.json
+│   ├── constraints.json
+│   ├── cost_rules.json
+│   ├── airport_slots.json
+│   └── flight_role_requirements.json
 │
 └── frontend/
     ├── streamlit_app.py
@@ -189,3 +202,6 @@ crew-disruption-agent/
 - [2026-04-24] Decision: Use `Crew Schedule SIN-BKK 1 week updated.json` and `Standby Crew SIN.json` as active Tool 1/2 sources. | Reason: team direction and data availability.
 - [2026-04-24] Decision: Add Streamlit frontend for fast hackathon implementation. | Reason: quicker delivery and better demo UX.
 - [2026-04-24] Decision: Keep tests optional for this phase. | Reason: prioritize speed and integration progress.
+- [2026-04-24] Decision: Add normalized support files (`flights.json`, `rosters.json`, `standby_crew.json`, `constraints.json`, `cost_rules.json`) derived from existing mock inputs to unblock Tool 3-6. | Reason: close schema gaps for remaining milestones while preserving current Tool 1/2 source-of-truth files.
+- [2026-04-24] Decision: Add `airport_slots.json` and `flight_role_requirements.json` for Option 4 feasibility and Tool 4 role-manifest validation. | Reason: avoid downstream blockers in Tool 4 and Tool 6.
+- [2026-04-24] Decision: Complete Milestone 2 API wiring by exposing `GET /flights/{flight_no}`, `GET /assigned-crew/{flight_no}`, and enhanced `POST /disruption/analyze` output. | Reason: make Tool 1/2 consumable by frontend and unblock Milestone 3 UI integration.

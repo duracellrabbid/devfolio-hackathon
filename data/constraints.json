@@ -1,0 +1,10 @@
+{
+  "max_duty_hours": {
+    "Captain": 10,
+    "First Officer": 10,
+    "Cabin Crew": 12
+  },
+  "min_rest_hours": 10,
+  "post_flight_buffer_minutes": 50,
+  "standby_reporting_buffer_minutes": 30
+}

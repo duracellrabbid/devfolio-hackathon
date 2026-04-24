@@ -10,7 +10,9 @@ A hackathon prototype for airline crew disruption handling, with:
 Implemented:
 - FastAPI app with:
   - `GET /health`
-  - `POST /disruption/analyze` (scaffold response)
+  - `GET /flights/{flight_no}`
+  - `GET /assigned-crew/{flight_no}`
+  - `POST /disruption/analyze` (Milestone 2 output)
 - Tool 1: `get_flight_schedule(flight_no)`
 - Tool 2: `get_assigned_crew(flight_no)`
 - Streamlit frontend:
@@ -20,7 +22,7 @@ Implemented:
 
 Pending:
 - Tool 3 to Tool 6 business logic
-- Full `/disruption/analyze` orchestration across all tools
+- Full `/disruption/analyze` orchestration across Tool 3 to Tool 6
 - Final planner report generation integration
 
 ## Tech Stack
@@ -44,7 +46,14 @@ Pending:
 ├── agent/
 ├── data/
 │   ├── Crew Schedule SIN-BKK 1 week updated.json
-│   └── Standby Crew SIN.json
+│   ├── Standby Crew SIN.json
+│   ├── flights.json
+│   ├── rosters.json
+│   ├── standby_crew.json
+│   ├── constraints.json
+│   ├── cost_rules.json
+│   ├── airport_slots.json
+│   └── flight_role_requirements.json
 └── frontend/
     └── streamlit_app.py
 ```
@@ -54,6 +63,25 @@ Pending:
 Primary mock files currently used by Tool 1 and Tool 2:
 - `data/Crew Schedule SIN-BKK 1 week updated.json`
 - `data/Standby Crew SIN.json`
+
+Additional normalized files added in Milestone 2 (derived from existing mock data) for upcoming Tool 3 to Tool 6 implementation:
+- `data/flights.json`
+- `data/rosters.json`
+- `data/standby_crew.json`
+- `data/constraints.json`
+- `data/cost_rules.json`
+- `data/airport_slots.json`
+- `data/flight_role_requirements.json`
+
+### Missing JSON Gap (Resolved)
+
+Based on project requirements, these files were previously missing for downstream tool implementation:
+- flight-level normalized records
+- per-flight roster records in target schema
+- role-level standby records in target schema
+- explicit constraints and cost-rule configuration files
+
+These are now present under `data/` and can be consumed by Tool 3 to Tool 6.
 
 ## How To Run
 
@@ -113,8 +141,16 @@ Content-Type: application/json
 }
 ```
 
+## API Endpoints (Current)
+
+- `GET /health`
+- `GET /flights/{flight_no}`
+- `GET /assigned-crew/{flight_no}`
+- `POST /disruption/analyze`
+
 ## Notes
 
 - This is a hackathon-speed implementation.
 - Automated tests are currently optional and not required for this phase.
-- The current `/disruption/analyze` endpoint returns a scaffold response until full tool orchestration is completed.
+- Milestone 2 is complete for Tool 1 and Tool 2 integration.
+- `/disruption/analyze` currently returns disruption input, revised schedule, and assigned crew; cost/options/compliance logic will be added in Milestone 4.

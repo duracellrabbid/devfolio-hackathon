@@ -1,0 +1,110 @@
+[
+  {
+    "crew_id": "STBY_01_CAPT",
+    "name": "CAPT_TAN",
+    "role": "Captain",
+    "available_from": "12:00",
+    "qualified_aircraft": ["E190"],
+    "base": "SIN",
+    "current_location": "SIN",
+    "visa": ["TH", "MY", "SG"],
+    "cost": 900,
+    "standby_type": "AIRPORT_STANDBY"
+  },
+  {
+    "crew_id": "STBY_01_FO",
+    "name": "FO_JAMES",
+    "role": "First Officer",
+    "available_from": "12:00",
+    "qualified_aircraft": ["E190"],
+    "base": "SIN",
+    "current_location": "SIN",
+    "visa": ["TH", "MY", "SG"],
+    "cost": 900,
+    "standby_type": "AIRPORT_STANDBY"
+  },
+  {
+    "crew_id": "STBY_01_CC",
+    "name": "STBY_01_CC",
+    "role": "Cabin Crew",
+    "available_from": "12:00",
+    "qualified_aircraft": ["E190"],
+    "base": "SIN",
+    "current_location": "SIN",
+    "visa": ["TH", "MY", "SG"],
+    "cost": 450,
+    "standby_type": "AIRPORT_STANDBY"
+  },
+  {
+    "crew_id": "STBY_02_CAPT",
+    "name": "CAPT_RAVI",
+    "role": "Captain",
+    "available_from": "14:30",
+    "qualified_aircraft": ["E190"],
+    "base": "SIN",
+    "current_location": "SIN",
+    "visa": ["TH", "MY", "SG"],
+    "cost": 750,
+    "standby_type": "HOME_STANDBY"
+  },
+  {
+    "crew_id": "STBY_02_FO",
+    "name": "FO_LISA",
+    "role": "First Officer",
+    "available_from": "14:30",
+    "qualified_aircraft": ["E190"],
+    "base": "SIN",
+    "current_location": "SIN",
+    "visa": ["TH", "MY", "SG"],
+    "cost": 750,
+    "standby_type": "HOME_STANDBY"
+  },
+  {
+    "crew_id": "STBY_02_CC",
+    "name": "STBY_02_CC",
+    "role": "Cabin Crew",
+    "available_from": "14:30",
+    "qualified_aircraft": ["E190"],
+    "base": "SIN",
+    "current_location": "SIN",
+    "visa": ["TH", "MY", "SG"],
+    "cost": 375,
+    "standby_type": "HOME_STANDBY"
+  },
+  {
+    "crew_id": "STBY_03_CAPT",
+    "name": "CAPT_CHEN",
+    "role": "Captain",
+    "available_from": "15:15",
+    "qualified_aircraft": ["E190"],
+    "base": "SIN",
+    "current_location": "SIN",
+    "visa": ["TH", "MY", "SG"],
+    "cost": 1000,
+    "standby_type": "AIRPORT_STANDBY"
+  },
+  {
+    "crew_id": "STBY_03_FO",
+    "name": "FO_AHMAD",
+    "role": "First Officer",
+    "available_from": "15:15",
+    "qualified_aircraft": ["E190"],
+    "base": "SIN",
+    "current_location": "SIN",
+    "visa": ["TH", "MY", "SG"],
+    "cost": 1000,
+    "standby_type": "AIRPORT_STANDBY"
+  },
+  {
+    "crew_id": "STBY_03_CC",
+    "name": "STBY_03_CC",
+    "role": "Cabin Crew",
+    "available_from": "15:15",
+    "qualified_aircraft": ["E190"],
+    "base": "SIN",
+    "current_location": "SIN",
+    "visa": ["TH", "MY", "SG"],
+    "cost": 500,
+    "standby_type": "AIRPORT_STANDBY"
+  }
+]

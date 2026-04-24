@@ -1,0 +1,11 @@
+{
+  "currency": "SGD",
+  "standby_cost_source": "data/standby_crew.json",
+  "hotel_cost_per_person": 250,
+  "transport_cost_per_person": 200,
+  "meal_per_crew": 50,
+  "passenger_delay_cost_per_hour": 25,
+  "delay_threshold_minutes": 60,
+  "additional_delay_cost_per_hour": 500,
+  "crew_positioning_cost_per_person": 200
+}

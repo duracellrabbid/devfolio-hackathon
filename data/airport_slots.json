@@ -1,0 +1,8 @@
+{
+  "SIN": {
+    "TR624": {
+      "max_additional_delay_minutes": 120,
+      "slot_available": true
+    }
+  }
+}

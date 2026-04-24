@@ -1,0 +1,15 @@
+[
+  {
+    "flight_no": "TR624",
+    "route": "SIN-BKK",
+    "origin": "SIN",
+    "destination": "BKK",
+    "original_departure": "13:30",
+    "new_departure": "16:30",
+    "original_arrival": "17:30",
+    "new_arrival": "20:30",
+    "flight_duration_minutes": 240,
+    "aircraft": "E190",
+    "pax_count": 150
+  }
+]
