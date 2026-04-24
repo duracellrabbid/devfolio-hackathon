@@ -25,7 +25,7 @@ Why now:
 Measurable outcomes:
 - Planner can input a flight number in Streamlit and view schedule + assigned crew context.
 - Backend can return schedule + assigned crew context via FastAPI for disruption input.
-- Project runs with two commands: API server and Streamlit app.
+- Project can run with one cross-platform command using a launcher script.
 - Frontend and backend structures are clearly separated and easy to extend.
 
 ## 4. Scope
@@ -56,7 +56,7 @@ High-level approach:
 1. Keep modular backend tools and current API scaffold.
 2. Add Streamlit app in `frontend/` for planner workflow.
 3. Add lightweight backend API client logic inside Streamlit app.
-4. Standardize run instructions for local demo.
+4. Standardize run instructions for local demo with a cross-platform launcher script.
 
 Key design decisions:
 - Streamlit chosen for speed and simple UX iteration.
@@ -92,6 +92,7 @@ Data/API/schema impacts:
 3. Milestone 3: Streamlit frontend scaffold (new)
 - Create Streamlit app layout with disruption form.
 - Add API call helper and response rendering sections.
+- Status: Completed.
 
 4. Milestone 4: Core decision tools and UI display
 - Implement remaining tools and show option/cost output in frontend.
@@ -125,9 +126,8 @@ External:
 
 ## 12. Rollout And Rollback
 Rollout strategy:
-1. Run backend API.
-2. Run Streamlit frontend.
-3. Validate sample disruption scenario in UI.
+1. Run `python run_dev.py` to start backend and frontend together.
+2. Validate sample disruption scenario in UI.
 
 Rollback strategy:
 - If frontend blocks demo, use backend API-only fallback.
@@ -153,6 +153,7 @@ crew-disruption-agent/
 ├── hackathon-implementation-plan.md
 ├── requirements.txt
 ├── main.py
+├── run_dev.py
 ├── check_crew_eligibility.json
 ├── Cost_calculation.json
 │
@@ -189,6 +190,7 @@ crew-disruption-agent/
 │   └── flight_role_requirements.json
 │
 └── frontend/
+    ├── api_client.py
     ├── streamlit_app.py
     └── README.md
 ```
@@ -205,3 +207,5 @@ crew-disruption-agent/
 - [2026-04-24] Decision: Add normalized support files (`flights.json`, `rosters.json`, `standby_crew.json`, `constraints.json`, `cost_rules.json`) derived from existing mock inputs to unblock Tool 3-6. | Reason: close schema gaps for remaining milestones while preserving current Tool 1/2 source-of-truth files.
 - [2026-04-24] Decision: Add `airport_slots.json` and `flight_role_requirements.json` for Option 4 feasibility and Tool 4 role-manifest validation. | Reason: avoid downstream blockers in Tool 4 and Tool 6.
 - [2026-04-24] Decision: Complete Milestone 2 API wiring by exposing `GET /flights/{flight_no}`, `GET /assigned-crew/{flight_no}`, and enhanced `POST /disruption/analyze` output. | Reason: make Tool 1/2 consumable by frontend and unblock Milestone 3 UI integration.
+- [2026-04-24] Decision: Complete Milestone 3 frontend scaffold with a Streamlit API client and structured planner result tabs (request/schedule/crew/analysis). | Reason: provide a demo-ready planner UI ahead of Tool 3-6 logic implementation.
+- [2026-04-24] Decision: Add `run_dev.py` as a cross-platform startup script to launch backend and frontend together. | Reason: reduce startup friction and simplify demo execution.

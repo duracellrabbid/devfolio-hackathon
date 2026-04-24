@@ -19,6 +19,17 @@ streamlit run frontend/streamlit_app.py
 ## Current Features
 
 - Backend health check button
-- Disruption input form
-- POST to `/disruption/analyze`
-- Request/response preview for demo use
+- Disruption input form (flight, delay, disruption type)
+- Calls backend endpoints:
+	- `GET /flights/{flight_no}`
+	- `GET /assigned-crew/{flight_no}`
+	- `POST /disruption/analyze`
+- Structured result tabs:
+	- Request
+	- Flight Schedule
+	- Assigned Crew
+	- Disruption Analysis
+
+## Milestone 3 Status
+
+Milestone 3 frontend scaffold is complete.

@@ -18,7 +18,8 @@ Implemented:
 - Streamlit frontend:
   - backend health check
   - disruption input form
-  - request/response viewer
+  - endpoint-driven planner flow (`/flights`, `/assigned-crew`, `/disruption/analyze`)
+  - structured tabs for request, schedule, crew, and analysis output
 
 Pending:
 - Tool 3 to Tool 6 business logic
@@ -38,6 +39,7 @@ Pending:
 ```text
 .
 ├── main.py
+├── run_dev.py
 ├── requirements.txt
 ├── hackathon-implementation-plan.md
 ├── tools/
@@ -55,7 +57,8 @@ Pending:
 │   ├── airport_slots.json
 │   └── flight_role_requirements.json
 └── frontend/
-    └── streamlit_app.py
+│   ├── api_client.py
+│   └── streamlit_app.py
 ```
 
 ## Mock Data Used
@@ -100,7 +103,21 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 3. Run backend (FastAPI)
+### 3. Start backend and frontend together (recommended)
+
+```powershell
+python run_dev.py
+```
+
+This single command starts:
+- Backend API on http://127.0.0.1:8000
+- Streamlit UI on http://127.0.0.1:8501
+
+Use Ctrl+C once to stop both services.
+
+### 4. Alternative: run services separately
+
+Run backend:
 
 ```powershell
 uvicorn main:app --reload
@@ -110,9 +127,7 @@ Backend will be available at:
 - API: `http://127.0.0.1:8000`
 - Docs: `http://127.0.0.1:8000/docs`
 
-### 4. Run frontend (Streamlit)
-
-Open a second terminal (with venv activated), then run:
+Run frontend in a second terminal (with venv activated):
 
 ```powershell
 streamlit run frontend/streamlit_app.py
@@ -122,7 +137,7 @@ Streamlit app will open in your browser and call the backend URL configured in t
 
 ## Quick Smoke Check
 
-1. Start backend and frontend.
+1. Start services with `python run_dev.py`.
 2. In Streamlit:
 - Click "Check Health" and confirm backend status is `ok`.
 - Submit a disruption event (example flight: `TR624`).
@@ -153,4 +168,5 @@ Content-Type: application/json
 - This is a hackathon-speed implementation.
 - Automated tests are currently optional and not required for this phase.
 - Milestone 2 is complete for Tool 1 and Tool 2 integration.
+- Milestone 3 is complete for Streamlit frontend scaffolding.
 - `/disruption/analyze` currently returns disruption input, revised schedule, and assigned crew; cost/options/compliance logic will be added in Milestone 4.
