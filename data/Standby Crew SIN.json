@@ -1,0 +1,54 @@
+{
+  "base": "SIN",
+  "date": "2026-04-24",
+  "standby_crews": [
+    {
+      "crew_id": "STBY_01",
+      "captain": "CAPT_TAN",
+      "first_officer": "FO_JAMES",
+      "cabin_crew": 3,
+      "standby_type": "airport",
+      "standby_start": "05:00",
+      "standby_end": "13:00",
+      "max_activation_notice_minutes": 60,
+      "current_status": "available",
+      "current_duty_hours": 0,
+      "weekly_flight_hours": 12,
+      "weekly_duty_hours": 20,
+      "last_rest_hours": 12,
+      "qualified_routes": ["SIN-KUL", "SIN-BKK", "SIN-PEN"]
+    },
+    {
+      "crew_id": "STBY_02",
+      "captain": "CAPT_RAVI",
+      "first_officer": "FO_LISA",
+      "cabin_crew": 3,
+      "standby_type": "home",
+      "standby_start": "06:00",
+      "standby_end": "18:00",
+      "max_activation_notice_minutes": 120,
+      "current_status": "available",
+      "current_duty_hours": 0,
+      "weekly_flight_hours": 8,
+      "weekly_duty_hours": 15,
+      "last_rest_hours": 14,
+      "qualified_routes": ["SIN-BKK"]
+    },
+    {
+      "crew_id": "STBY_03",
+      "captain": "CAPT_CHEN",
+      "first_officer": "FO_AHMAD",
+      "cabin_crew": 3,
+      "standby_type": "airport",
+      "standby_start": "12:00",
+      "standby_end": "20:00",
+      "max_activation_notice_minutes": 45,
+      "current_status": "available",
+      "current_duty_hours": 0,
+      "weekly_flight_hours": 25,
+      "weekly_duty_hours": 48,
+      "last_rest_hours": 10,
+      "qualified_routes": ["SIN-BKK", "SIN-PEN"]
+    }
+  ]
+}

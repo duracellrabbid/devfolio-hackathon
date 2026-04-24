@@ -1,0 +1,109 @@
+{
+  "flight_context": {
+    "flight_no": "TR624",
+    "route": "SIN-BKK",
+    "aircraft": "E190",
+    "delay_minutes": 180,
+    "passenger_count": 150
+  },
+
+  "affected_crew": {
+    "crew_id": "CREW_B",
+    "roles": {
+      "captain": "CAPT_NG",
+      "first_officer": "FO_ARUN",
+      "cabin_crew": ["CC_DINA", "CC_ETHAN", "CC_FARAH"]
+    }
+  },
+
+  "standby_crew_pool": [
+    {
+      "crew_id": "STBY_01",
+      "type": "airport",
+      "standby_window": {
+        "start": "05:00",
+        "end": "13:00"
+      },
+      "activation_notice_minutes": 60,
+      "status": "available",
+      "fatigue": {
+        "weekly_duty_hours": 20,
+        "last_rest_hours": 12
+      },
+      "qualified_routes": ["SIN-BKK"],
+      "estimated_cost": {
+        "activation": 1800,
+        "transport": 200
+      }
+    },
+    {
+      "crew_id": "STBY_02",
+      "type": "home",
+      "standby_window": {
+        "start": "06:00",
+        "end": "18:00"
+      },
+      "activation_notice_minutes": 120,
+      "status": "available",
+      "fatigue": {
+        "weekly_duty_hours": 15,
+        "last_rest_hours": 14
+      },
+      "qualified_routes": ["SIN-BKK"],
+      "estimated_cost": {
+        "activation": 1500,
+        "transport": 300
+      }
+    },
+    {
+      "crew_id": "STBY_03",
+      "type": "airport",
+      "standby_window": {
+        "start": "12:00",
+        "end": "20:00"
+      },
+      "activation_notice_minutes": 45,
+      "status": "available",
+      "fatigue": {
+        "weekly_duty_hours": 48,
+        "last_rest_hours": 10
+      },
+      "qualified_routes": ["SIN-BKK"],
+      "estimated_cost": {
+        "activation": 2000,
+        "transport": 200
+      }
+    }
+  ],
+
+  "cost_rules": {
+    "passenger_delay_cost_per_hour": 25,
+    "delay_threshold_minutes": 60,
+    "hotel_per_crew": 250,
+    "meal_per_crew": 50
+  },
+
+  "reassignment_candidates": [
+    {
+      "option_id": "OPT_1",
+      "strategy": "TARGETED_SWAP",
+      "swap_roles": ["captain", "first_officer"],
+      "standby_used": ["STBY_01"],
+      "additional_delay_minutes": 0
+    },
+    {
+      "option_id": "OPT_2",
+      "strategy": "FULL_CREW_SWAP",
+      "swap_roles": ["all"],
+      "standby_used": ["STBY_02"],
+      "additional_delay_minutes": 20
+    },
+    {
+      "option_id": "OPT_3",
+      "strategy": "DELAY_AND_RETAIN",
+      "swap_roles": [],
+      "standby_used": [],
+      "additional_delay_minutes": 120
+    }
+  ]
+}

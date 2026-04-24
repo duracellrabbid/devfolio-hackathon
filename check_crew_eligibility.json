@@ -1,0 +1,55 @@
+{
+  "flight_context": {
+    "flight_no": "TR624",
+    "route": "SIN-BKK",
+    "aircraft": "E190",
+    "day": "Friday",
+    "original_schedule": {
+      "departure": "13:30",
+      "arrival": "17:30"
+    },
+    "disruption": {
+      "type": "DELAY",
+      "delay_minutes": 180
+    },
+    "computed_schedule": {
+      "new_departure": "16:30",
+      "new_arrival": "20:30"
+    }
+  },
+  "assigned_crew": {
+    "crew_id": "CREW_B",
+    "captain": "CAPT_NG",
+    "first_officer": "FO_ARUN",
+    "cabin_crew": [
+      "CC_DINA",
+      "CC_ETHAN",
+      "CC_FARAH"
+    ]
+  },
+  "crew_duty_context": {
+    "duty_start": "13:30",
+    "original_duty_end": "17:30",
+    "projected_duty_end": "21:20"
+  },
+  "next_assignments": {
+    "Saturday": {
+      "duty_start": "07:30",
+      "flight": "TR625"
+    }
+  },
+  "crew_fatigue_state": {
+    "weekly_flight_hours": 22.6,
+    "weekly_duty_hours": 38,
+    "avg_rest_hours": 10
+  },
+  "regulatory_constraints": {
+    "max_duty_hours": {
+      "CAPTAIN": 10,
+      "FIRST_OFFICER": 10,
+      "CABIN_CREW": 12
+    },
+    "min_rest_hours": 10,
+    "post_flight_buffer_minutes": 50
+  }
+}

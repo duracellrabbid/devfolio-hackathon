@@ -1,0 +1,9 @@
+{
+	"servers": {
+		"my-mcp-server-39216846": {
+			"url": "https://mcp.devfolio.co/mcp?apiKey=f9f9affadb7857a8e8cf74f03039e0996d7a62c58b59a29cd8f33107e98596fc",
+			"type": "http"
+		}
+	},
+	"inputs": []
+}

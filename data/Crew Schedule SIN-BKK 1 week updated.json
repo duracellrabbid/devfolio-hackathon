@@ -1,0 +1,130 @@
+{
+  "airline": "Scoot",
+  "aircraft_type": "E190",
+  "week": "2026-W17",
+  "crew_teams": [
+    {
+      "crew_id": "CREW_A",
+      "composition": {
+        "captain": "CAPT_WONG",
+        "first_officer": "FO_LIN",
+        "cabin_crew": ["CC_AMY", "CC_BEN", "CC_CHLOE"]
+      },
+      "weekly_summary": {
+        "flight_hours": 18.4,
+        "duty_hours": 32,
+        "avg_rest_hours": 11
+      },
+      "assignments": [
+        {
+          "day": "Monday",
+          "duty_start": "05:30",
+          "duty_end": "12:30",
+          "flights": ["TR610", "TR611"]
+        },
+        {
+          "day": "Wednesday",
+          "duty_start": "05:40",
+          "duty_end": "12:40",
+          "flights": ["TR616", "TR617"]
+        },
+        {
+          "day": "Friday",
+          "duty_start": "05:30",
+          "duty_end": "12:40",
+          "flights": ["TR622", "TR623"]
+        },
+        {
+          "day": "Sunday",
+          "duty_start": "11:30",
+          "duty_end": "19:30",
+          "flights": ["TR628", "TR629"]
+        }
+      ]
+    },
+    {
+      "crew_id": "CREW_B",
+      "composition": {
+        "captain": "CAPT_NG",
+        "first_officer": "FO_ARUN",
+        "cabin_crew": ["CC_DINA", "CC_ETHAN", "CC_FARAH"]
+      },
+      "weekly_summary": {
+        "flight_hours": 22.6,
+        "duty_hours": 38,
+        "avg_rest_hours": 10
+      },
+      "assignments": [
+        {
+          "day": "Monday",
+          "duty_start": "13:00",
+          "duty_end": "17:00",
+          "flights": ["TR612"]
+        },
+        {
+          "day": "Tuesday",
+          "duty_start": "07:00",
+          "duty_end": "11:30",
+          "flights": ["TR613"]
+        },
+        {
+          "day": "Wednesday",
+          "duty_start": "13:30",
+          "duty_end": "17:30",
+          "flights": ["TR618"]
+        },
+        {
+          "day": "Friday",
+          "duty_start": "13:30",
+          "duty_end": "17:30",
+          "flights": ["TR624"]
+        },
+        {
+          "day": "Saturday",
+          "duty_start": "07:30",
+          "duty_end": "11:30",
+          "flights": ["TR625"]
+        }
+      ]
+    },
+    {
+      "crew_id": "CREW_C",
+      "composition": {
+        "captain": "CAPT_LI",
+        "first_officer": "FO_SARA",
+        "cabin_crew": ["CC_GARY", "CC_HANA", "CC_IVAN"]
+      },
+      "weekly_summary": {
+        "flight_hours": 24.8,
+        "duty_hours": 45,
+        "avg_rest_hours": 9.5
+      },
+      "assignments": [
+        {
+          "day": "Tuesday",
+          "duty_start": "11:30",
+          "duty_end": "19:30",
+          "flights": ["TR614", "TR615"]
+        },
+        {
+          "day": "Thursday",
+          "duty_start": "12:30",
+          "duty_end": "20:30",
+          "flights": ["TR620", "TR621"]
+        },
+        {
+          "day": "Saturday",
+          "duty_start": "11:00",
+          "duty_end": "15:30",
+          "flights": ["TR626"]
+        },
+        {
+          "day": "Sunday",
+          "duty_start": "07:30",
+          "duty_end": "11:30",
+          "flights": ["TR627"]
+        }
+      ]
+    }
+  ]
+}
